@@ -18,3 +18,17 @@ The [DiscordMessageEvent](https://github.com/Eufranio/MagiBridge/blob/api-7/src/
 If you want to change any aspect of the message, first you must check the Type of the message (`event.getMessageType()`) and cast the MessageBuilder (`event.getMessageBuilder()`) to the appropriate implementation (DISCORD_TO_SERVER to ServerMessageBuilder and SERVER_TO_DISCORD to DiscordMessageBuilder).
 
 You can modify the MessageBuilder just fine, and then the message will be sent if the event is not cancelled.
+
+**Example:**
+```java
+    @Listener
+    public void onMessage(DiscordMessageEvent event) {
+        if (event.getMessageType() == MessageBuilder.Type.SERVER_TO_DISCORD) {
+            DiscordMessageBuilder builder = (DiscordMessageBuilder) event.getMessageBuilder();
+            builder.allowEveryone(false);
+            builder.useWebhook(false);
+        } else if (event.getMessageType() == MessageBuilder.Type.DISCORD_TO_SERVER) {
+            event.setCancelled(true);
+        }
+    }
+```
